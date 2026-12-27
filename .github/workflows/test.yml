@@ -33,4 +33,4 @@ jobs:
           for test_file in "${tests[@]}"; do
             echo "==> Running $test_file"
             (cd "$(dirname "$test_file")" && python3 "$(basename "$test_file")")
-          donename: Test daily-lab
+          done
