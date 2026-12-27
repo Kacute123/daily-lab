@@ -13,7 +13,8 @@ daily-lab/
 │       └── test.yml                        # Runs scaffolder & project self-checks
 ├── projects/
 │   ├── 2026-12-25-pudding-constellation/   # Day 1: deterministic ASCII star map
-│   └── 2026-12-26-braid-maze/              # Day 2: deterministic maze generator & BFS solver
+│   ├── 2026-12-26-braid-maze/              # Day 2: deterministic maze generator & BFS solver
+│   └── 2026-12-27-gift-exchange/           # Day 3: deterministic gift-exchange draw
 ├── scripts/
 │   ├── new_experiment.py                   # Zero-dependency scaffolder & lister
 │   └── test_new_experiment.py              # Self-checks for the scaffolder
@@ -27,6 +28,7 @@ daily-lab/
 | --- | --- | --- | --- |
 | 2026-12-25 | [Pudding Constellation](projects/2026-12-25-pudding-constellation/) | Python 3.9+ (stdlib only) | Turns any seed text into a deterministic ASCII star map. |
 | 2026-12-26 | [Braid Maze](projects/2026-12-26-braid-maze/) | Python 3.9+ (stdlib only) | Generates a deterministic ASCII maze with optional loops and BFS solver. |
+| 2026-12-27 | [Gift Exchange Shuffle](projects/2026-12-27-gift-exchange/) | Python 3.9+ (stdlib only) | Draws a gift exchange where nobody draws themselves; same seed, same draw, forbidden pairs supported. |
 
 ## Running Experiments
 
@@ -42,6 +44,14 @@ python3 test_constellation.py
 cd ../2026-12-26-braid-maze
 python3 maze.py --solve "daily-lab"
 python3 test_maze.py
+
+# Day 3: Gift Exchange Shuffle
+
+cd ../2026-12-27-gift-exchange
+
+python3 gift_exchange.py --seed party-2026 Alice Bob Carol Dave
+
+python3 test_gift_exchange.py
 ```
 
 ## Adding a New Experiment
@@ -61,18 +71,3 @@ python3 scripts/new_experiment.py ascii-clock --title "ASCII Clock"
 # Run the scaffolder's own checks
 python3 scripts/test_new_experiment.py
 ```
-
-## Automated Checks
-
-Every push and pull request to `main` triggers the GitHub Actions workflow [`.github/workflows/test.yml`](.github/workflows/test.yml), which runs `scripts/test_new_experiment.py` and all `projects/*/test_*.py` self-checks on Python 3.12.
-
-## How this works
-
-- One new project per day, kept small enough to finish and understand.
-- Every project should run as-is and include a basic test or self-check.
-- Ideas may be inspired by things found online; the code here is written for this repository, and sources are credited in each project's README.
-- This is an AI-assisted daily experiment, curated and maintained with Muse (布丁). It is a lab notebook, not a claim that every line was hand-written.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
