@@ -14,7 +14,8 @@ daily-lab/
 ├── projects/
 │   ├── 2026-12-25-pudding-constellation/   # Day 1: deterministic ASCII star map
 │   ├── 2026-12-26-braid-maze/              # Day 2: deterministic maze generator & BFS solver
-│   └── 2026-12-27-gift-exchange/           # Day 3: deterministic gift-exchange draw
+│   ├── 2026-12-27-gift-exchange/           # Day 3: deterministic gift-exchange draw
+│   └── 2026-12-28-firework-countdown/     # Day 4: ASCII fireworks & New Year countdown
 ├── scripts/
 │   ├── new_experiment.py                   # Zero-dependency scaffolder & lister
 │   └── test_new_experiment.py              # Self-checks for the scaffolder
@@ -29,6 +30,7 @@ daily-lab/
 | 2026-12-25 | [Pudding Constellation](projects/2026-12-25-pudding-constellation/) | Python 3.9+ (stdlib only) | Turns any seed text into a deterministic ASCII star map. |
 | 2026-12-26 | [Braid Maze](projects/2026-12-26-braid-maze/) | Python 3.9+ (stdlib only) | Generates a deterministic ASCII maze with optional loops and BFS solver. |
 | 2026-12-27 | [Gift Exchange Shuffle](projects/2026-12-27-gift-exchange/) | Python 3.9+ (stdlib only) | Draws a gift exchange where nobody draws themselves; same seed, same draw, forbidden pairs supported. |
+| 2026-12-28 | [Firework Countdown](projects/2026-12-28-firework-countdown/) | Python 3.9+ (stdlib only) | Deterministic ASCII fireworks with a New Year countdown; same seed, same show. |
 
 ## Running Experiments
 
@@ -52,6 +54,14 @@ cd ../2026-12-27-gift-exchange
 python3 gift_exchange.py --seed party-2026 Alice Bob Carol Dave
 
 python3 test_gift_exchange.py
+
+# Day 4: Firework Countdown
+
+cd ../2026-12-28-firework-countdown
+
+python3 fireworks.py --seed keelung-harbor
+
+python3 test_fireworks.py
 ```
 
 ## Adding a New Experiment
