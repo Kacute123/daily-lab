@@ -15,7 +15,8 @@ daily-lab/
 │   ├── 2026-12-25-pudding-constellation/   # Day 1: deterministic ASCII star map
 │   ├── 2026-12-26-braid-maze/              # Day 2: deterministic maze generator & BFS solver
 │   ├── 2026-12-27-gift-exchange/           # Day 3: deterministic gift-exchange draw
-│   └── 2026-12-28-firework-countdown/     # Day 4: ASCII fireworks & New Year countdown
+│   ├── 2026-12-28-firework-countdown/     # Day 4: ASCII fireworks & New Year countdown
+│   └── 2026-12-29-expiry-radar/          # Day 5: expiry sweep for points, coupons & leftovers
 ├── scripts/
 │   ├── new_experiment.py                   # Zero-dependency scaffolder & lister
 │   └── test_new_experiment.py              # Self-checks for the scaffolder
@@ -31,6 +32,7 @@ daily-lab/
 | 2026-12-26 | [Braid Maze](projects/2026-12-26-braid-maze/) | Python 3.9+ (stdlib only) | Generates a deterministic ASCII maze with optional loops and BFS solver. |
 | 2026-12-27 | [Gift Exchange Shuffle](projects/2026-12-27-gift-exchange/) | Python 3.9+ (stdlib only) | Draws a gift exchange where nobody draws themselves; same seed, same draw, forbidden pairs supported. |
 | 2026-12-28 | [Firework Countdown](projects/2026-12-28-firework-countdown/) | Python 3.9+ (stdlib only) | Deterministic ASCII fireworks with a New Year countdown; same seed, same show. |
+ 2026-12-29 | [Expiry Radar](projects/2026-12-29-expiry-radar/) | Python 3.9+ (stdlib only) | Sweeps points, coupons and leftovers into expired / due-soon / safe buckets before they lapse. |
 
 ## Running Experiments
 
@@ -62,6 +64,14 @@ cd ../2026-12-28-firework-countdown
 python3 fireworks.py --seed keelung-harbor
 
 python3 test_fireworks.py
+
+# Day 5: Expiry Radar
+
+cd ../2026-12-29-expiry-radar
+
+python3 expiry_radar.py "coffee points:2026-12-31" "milk:2026-12-30"
+
+python3 test_expiry_radar.py
 ```
 
 ## Adding a New Experiment
