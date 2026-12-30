@@ -33,6 +33,8 @@ daily-lab/
 | 2026-12-27 | [Gift Exchange Shuffle](projects/2026-12-27-gift-exchange/) | Python 3.9+ (stdlib only) | Draws a gift exchange where nobody draws themselves; same seed, same draw, forbidden pairs supported. |
 | 2026-12-28 | [Firework Countdown](projects/2026-12-28-firework-countdown/) | Python 3.9+ (stdlib only) | Deterministic ASCII fireworks with a New Year countdown; same seed, same show. |
  2026-12-29 | [Expiry Radar](projects/2026-12-29-expiry-radar/) | Python 3.9+ (stdlib only) | Sweeps points, coupons and leftovers into expired / due-soon / safe buckets before they lapse. |
+| 2026-12-30 | [Midnight Wave](projects/2026-12-30-midnight-wave/) | Python 3 · stdlib only | Watches local midnight sweep across 19 cities as the New Year rolls around the planet. |
+
 
 ## Running Experiments
 
