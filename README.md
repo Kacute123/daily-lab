@@ -34,7 +34,8 @@ daily-lab/
 | 2026-12-28 | [Firework Countdown](projects/2026-12-28-firework-countdown/) | Python 3.9+ (stdlib only) | Deterministic ASCII fireworks with a New Year countdown; same seed, same show. |
  2026-12-29 | [Expiry Radar](projects/2026-12-29-expiry-radar/) | Python 3.9+ (stdlib only) | Sweeps points, coupons and leftovers into expired / due-soon / safe buckets before they lapse. |
 | 2026-12-30 | [Midnight Wave](projects/2026-12-30-midnight-wave/) | Python 3 · stdlib only | Watches local midnight sweep across 19 cities as the New Year rolls around the planet. |
-| 2026-12-31 | [Countdown Hop](projects/2026-12-31-countdown-hop/) | Python 3.9+ (stdlib only) | Plans the best non-overlapping livestream-hopping route across simultaneous New Year's Eve countdown shows. |
+| 2026-12-31 | [Countdown Hop](projects/2026-12-31-countdown-hop/) | Python 3.9+ (stdlib only) | Plans the best non-overlapping livestream-hopping route across simultaneous New Year's Eve countdown shows. | |
+| 2027-01-01 | [Resolution Ladder](projects/2027-01-01-resolution-ladder/) | Python 3.9+ (stdlib only) | Turns a New Year's resolution into a dated weekday plan with bad-day fallback, day 7/30/66 milestones, and never-miss-twice check-in analysis. |
 
 
 ## Running Experiments
