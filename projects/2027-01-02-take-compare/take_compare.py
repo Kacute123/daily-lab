@@ -35,6 +35,9 @@ class TakeMetrics:
     rms_dbfs: float
     silence_ratio: float
     longest_silence_s: float
+    longest_internal_silence_s: float
+    leading_silence_s: float
+    trailing_silence_s: float
     clipped_ratio: float
     score: float
 
@@ -62,6 +65,11 @@ def _read_mono_samples(path: Path) -> tuple[list[float], int, int]:
         if sys.byteorder == "big":
             raw.byteswap()
         samples = [s / 32768.0 for s in raw]
+    elif width == 3:  # signed 24-bit, little-endian
+        samples = [
+            int.from_bytes(frames[i:i+3], "little", signed=True) / 8388608.0
+            for i in range(0, len(frames) - 2, 3)
+        ]
     elif width == 4:  # signed 32-bit
         raw = array.array("i", frames)
         if sys.byteorder == "big":
@@ -122,13 +130,16 @@ def analyze(path: str | Path, expected_seconds: float | None = None) -> TakeMetr
     total_frames = 0
     longest_run = 0
     current_run = 0
+    silent_flags: list[bool] = []
     for start in range(0, len(samples), frame_len):
         chunk = samples[start : start + frame_len]
         if not chunk:
             continue
         frame_rms = math.sqrt(sum(s * s for s in chunk) / len(chunk))
         total_frames += 1
-        if _dbfs(frame_rms) < SILENCE_DBFS:
+        is_silent = _dbfs(frame_rms) < SILENCE_DBFS
+        silent_flags.append(is_silent)
+        if is_silent:
             silent_frames += 1
             current_run += 1
             longest_run = max(longest_run, current_run)
@@ -137,6 +148,19 @@ def analyze(path: str | Path, expected_seconds: float | None = None) -> TakeMetr
 
     silence_ratio = silent_frames / total_frames if total_frames else 0.0
     longest_silence = longest_run * FRAME_SECONDS
+    # Align with wav-doctor 0.1.1: leading/trailing silence (e.g. a reverb
+    # tail) is reported but does not drive the score; internal dead air does.
+    first = next((i for i, f in enumerate(silent_flags) if not f), len(silent_flags))
+    last = next((i for i in range(len(silent_flags)-1, -1, -1) if not silent_flags[i]), -1)
+    leading_silence = first * FRAME_SECONDS
+    trailing_silence = (len(silent_flags) - 1 - last) * FRAME_SECONDS if last >= 0 else 0.0
+    internal_flags = silent_flags[first:last+1] if last >= first else []
+    longest_internal_run = run = 0
+    for f in internal_flags:
+        run = run + 1 if f else 0
+        longest_internal_run = max(longest_internal_run, run)
+    longest_internal = longest_internal_run * FRAME_SECONDS
+    internal_silence_ratio = (sum(internal_flags) / len(internal_flags)) if internal_flags else 0.0
     rms_db = _dbfs(rms)
     return TakeMetrics(
         path=str(p),
@@ -147,10 +171,13 @@ def analyze(path: str | Path, expected_seconds: float | None = None) -> TakeMetr
         rms_dbfs=round(rms_db, 2),
         silence_ratio=round(silence_ratio, 4),
         longest_silence_s=round(longest_silence, 3),
+        longest_internal_silence_s=round(longest_internal, 3),
+        leading_silence_s=round(leading_silence, 3),
+        trailing_silence_s=round(trailing_silence, 3),
         clipped_ratio=round(clipped, 6),
         score=score_take(
-            silence_ratio=silence_ratio,
-            longest_silence_s=longest_silence,
+            silence_ratio=internal_silence_ratio,
+            longest_silence_s=longest_internal,
             clipped_ratio=clipped,
             rms_dbfs=rms_db,
             duration_s=duration,
@@ -196,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"{i}. {r.path}  score={r.score:.1f}  "
                 f"dur={r.duration_s:.2f}s  rms={r.rms_dbfs:.1f}dBFS  "
                 f"peak={r.peak_dbfs:.1f}dBFS  "
-                f"longest_silence={r.longest_silence_s:.2f}s  "
+                f"longest_internal_silence={r.longest_internal_silence_s:.2f}s  "
                 f"silence={r.silence_ratio:.0%}  clipped={r.clipped_ratio:.2%}"
             )
     return 0
