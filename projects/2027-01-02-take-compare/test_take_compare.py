@@ -74,6 +74,27 @@ class TakeCompareTests(unittest.TestCase):
         )
         self.assertGreater(near, far)
 
+    def test_trailing_silence_not_penalised(self):
+        p = self.dir / "tail.wav"
+        write_wav(p, tone(2.0) + [0.0] * (2 * RATE))
+        m = tc.analyze(p)
+        self.assertGreaterEqual(m.trailing_silence_s, 1.9)
+        self.assertEqual(m.longest_internal_silence_s, 0.0)
+        self.assertGreaterEqual(m.score, 90.0)
+
+    def test_24bit_wav_supported(self):
+        p = self.dir / "good24.wav"
+        frames = b"".join(
+            int(max(-1.0, min(1.0, s)) * 8388607).to_bytes(3, "little", signed=True)
+            for s in tone(1.0)
+        )
+        with wave.open(str(p), "wb") as wav:
+            wav.setnchannels(1); wav.setsampwidth(3); wav.setframerate(RATE)
+            wav.writeframes(frames)
+        m = tc.analyze(p)
+        self.assertAlmostEqual(m.duration_s, 1.0, places=2)
+        self.assertGreaterEqual(m.score, 90.0)
+
     def test_cli_json_exit_code(self):
         p = self.dir / "good.wav"
         write_wav(p, tone(1.0))
